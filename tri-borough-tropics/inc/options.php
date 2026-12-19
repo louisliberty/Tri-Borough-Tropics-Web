@@ -34,28 +34,27 @@ function tbt_text_schema() {
 
 /**
  * Picture slots: label, default file, alt text, crop focus, source note, level.
- * Level: 'ok' = likely the grower's own, confirm. 'license' = needs a license or
- * permission. 'stop' = resolve before launch. 'empty' = no picture supplied yet.
+ * Level: 'swap' = temporary picture to replace before launch. 'empty' = none supplied yet.
  */
 function tbt_image_schema() {
 	return array(
 		'portrait'   => array( 'Grower portrait', '', 'Portrait of the grower', '50% 30%', 'Empty. Add a portrait (square works best).', 'empty' ),
 		'logo_ac'    => array( 'AC Infinity logo', '', 'AC Infinity', '', 'Empty. Use the logo file from their affiliate media kit and follow their logo rules.', 'empty' ),
 		'logo_bas'   => array( 'BuildASoil logo', '', 'BuildASoil', '', 'Empty. Use the logo file from their affiliate media kit and follow their logo rules.', 'empty' ),
-		'hero'       => array( 'Top photo', 'hero', 'Close-up of a frosty, living-soil-grown plant in flower', '50% 30%', 'Looks like the grower’s own photo. Confirm.', 'ok' ),
-		'growroom'   => array( 'Grow room', 'growroom', 'Fabric pots of living soil mulched with straw under hooded grow lights', '50% 60%', 'Looks like a stock photo, and the plant count does not fit a New York home grow. Replace it with a real photo of this grow.', 'stop' ),
-		'soil'       => array( 'Living soil', 'soil-hand', 'A hand holding a scoop of dark living soil mixed with perlite', '50% 50%', 'Looks like a stock or supplier photo. Needs a license or a replacement.', 'license' ),
-		'cure'       => array( 'Open storage bag', 'open-bag', 'Cured flower inside an open storage bag', '50% 42%', 'Looks like a stock photo. Needs a license or a replacement.', 'license' ),
-		'bud'        => array( 'Bud held up close', 'bud-close', 'A dried bud held in wooden tongs', '62% 45%', 'Looks like a stock photo. Needs a license or a replacement.', 'license' ),
-		'ac_photo'   => array( 'AC Infinity product photo', 'ac-tent', 'An AC Infinity grow tent with inline fan, carbon filter, LED light, clip fan and controller', '62% 38%', 'AC Infinity’s marketing image. Confirm the affiliate program allows it.', 'license' ),
-		'bas_photo'  => array( 'BuildASoil product photo', 'bas-bag', 'A bag of BuildASoil 3.0 Recipe living soil', '50% 50%', 'BuildASoil’s product image. Confirm the affiliate program allows it.', 'license' ),
-		'soil_mix'   => array( 'Guide: Living soil 101', 'soil-mix', 'Mixing a living-soil bed with worm castings and amendments', '50% 50%', 'Looks AI-generated or stock, and shows a greenhouse, not a city grow. Confirm the source or replace it.', 'license' ),
-		'watering'   => array( 'Guide: Water only', 'watering', 'Watering a young plant in a mulched living-soil pot', '50% 45%', 'Looks AI-generated or stock. Confirm the source or replace it.', 'license' ),
-		'grove'      => array( 'Grove Bags photo', 'grove-bags', 'Two black Grove Bags TerpLoc pouches with a window showing cured flower', '50% 50%', 'Grove Bags’ generic product image. Get their permission, or use a photo of your own bags.', 'license' ),
-		'run_1'      => array( 'Follow the run 1', 'chemfire', 'Chem Fire bud, grown in living soil', '50% 40%', 'Looks like the grower’s own photo. Confirm.', 'ok' ),
-		'run_2'      => array( 'Follow the run 2', 'purple', 'A purple phenotype in late flower', '50% 30%', 'Looks like the grower’s own photo. Confirm.', 'ok' ),
-		'run_3'      => array( 'Follow the run 3', 'seedling', 'A young seedling rising from dark soil', '50% 50%', 'Looks like a stock photo. Needs a license or a replacement.', 'license' ),
-		'run_4'      => array( 'Follow the run 4', 'jars', 'Tri Borough Tropics jars and packaging', '50% 50%', 'Packaged jars can read as products for sale, beside “Nothing for sale”. Swap it for a grow photo.', 'stop' ),
+		'hero'       => array( 'Top photo', 'hero', 'Close-up of a frosty, living-soil-grown plant in flower', '50% 30%', 'Temporary. Replace before launch.', 'swap' ),
+		'growroom'   => array( 'Grow room', 'growroom', 'Fabric pots of living soil mulched with straw under hooded grow lights', '50% 60%', 'Temporary. Replace before launch with a photo that fits New York’s home-grow limits.', 'swap' ),
+		'soil'       => array( 'Living soil', 'soil-hand', 'A hand holding a scoop of dark living soil mixed with perlite', '50% 50%', 'Temporary. Replace before launch.', 'swap' ),
+		'cure'       => array( 'Open storage bag', 'open-bag', 'Cured flower inside an open storage bag', '50% 42%', 'Temporary. Replace before launch.', 'swap' ),
+		'bud'        => array( 'Bud held up close', 'bud-close', 'A dried bud held in wooden tongs', '62% 45%', 'Temporary. Replace before launch.', 'swap' ),
+		'ac_photo'   => array( 'AC Infinity product photo', 'ac-tent', 'An AC Infinity grow tent with inline fan, carbon filter, LED light, clip fan and controller', '62% 38%', 'Temporary. Replace before launch with an image the AC Infinity affiliate program approves, or your own photo of the gear.', 'swap' ),
+		'bas_photo'  => array( 'BuildASoil product photo', 'bas-bag', 'A bag of BuildASoil 3.0 Recipe living soil', '50% 50%', 'Temporary. Replace before launch with an image the BuildASoil affiliate program approves, or your own photo of the bag.', 'swap' ),
+		'soil_mix'   => array( 'Guide: Living soil 101', 'soil-mix', 'Mixing a living-soil bed with worm castings and amendments', '50% 50%', 'Temporary. Replace before launch.', 'swap' ),
+		'watering'   => array( 'Guide: Water only', 'watering', 'Watering a young plant in a mulched living-soil pot', '50% 45%', 'Temporary. Replace before launch.', 'swap' ),
+		'grove'      => array( 'Grove Bags photo', 'grove-bags', 'Two black Grove Bags TerpLoc pouches with a window showing cured flower', '50% 50%', 'Temporary. Replace before launch with your own photo of the bags.', 'swap' ),
+		'run_1'      => array( 'Follow the run 1', 'chemfire', 'Chem Fire bud, grown in living soil', '50% 40%', 'Temporary. Replace before launch.', 'swap' ),
+		'run_2'      => array( 'Follow the run 2', 'purple', 'A purple phenotype in late flower', '50% 30%', 'Temporary. Replace before launch.', 'swap' ),
+		'run_3'      => array( 'Follow the run 3', 'seedling', 'A young seedling rising from dark soil', '50% 50%', 'Temporary. Replace before launch.', 'swap' ),
+		'run_4'      => array( 'Follow the run 4', 'jars', 'Tri Borough Tropics jars and packaging', '50% 50%', 'Temporary. Replace before launch with a grow photo, so nothing looks like a product for sale.', 'swap' ),
 	);
 }
 

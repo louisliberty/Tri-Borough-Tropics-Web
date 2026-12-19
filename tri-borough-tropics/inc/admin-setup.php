@@ -25,7 +25,7 @@ function tbt_customize_link( $control ) {
 }
 
 function tbt_launch_items() {
-	$items = array( 'stop' => array(), 'license' => array(), 'todo' => array(), 'ok' => array() );
+	$items = array( 'todo' => array(), 'swap' => array() );
 
 	foreach ( tbt_image_schema() as $slot => $image ) {
 		if ( get_theme_mod( "tbt_img_$slot", 0 ) ) {
@@ -63,10 +63,8 @@ function tbt_launch_items() {
 
 function tbt_launch_page() {
 	$groups = array(
-		'stop'    => array( 'Fix before launch', 'These clash with what the site says about itself.' ),
-		'license' => array( 'Pictures that need a license or permission', 'None came with proof of a license. Get one, get permission, or swap the picture.' ),
-		'todo'    => array( 'Still to fill in', '' ),
-		'ok'      => array( 'Confirm these are your own photos', '' ),
+		'todo' => array( 'Still to fill in', '' ),
+		'swap' => array( 'Temporary pictures to replace', 'Every photo in the theme is a stand-in. A picture leaves this list once you upload a new one.' ),
 	);
 	$items = tbt_launch_items();
 	echo '<div class="wrap"><h1>Launch checklist</h1>';
@@ -103,7 +101,7 @@ add_action( 'admin_notices', function () {
 		return;
 	}
 	$items = tbt_launch_items();
-	$open  = count( $items['stop'] ) + count( $items['license'] ) + count( $items['todo'] );
+	$open  = count( $items['swap'] ) + count( $items['todo'] );
 	if ( $open || ! get_option( 'tbt_starter_ids' ) ) {
 		printf( '<div class="notice notice-warning"><p><strong>Tri Borough Tropics:</strong> %d things to finish before launch. <a href="%s">Open the checklist</a></p></div>', (int) $open, esc_url( admin_url( 'themes.php?page=tbt-launch' ) ) );
 	}

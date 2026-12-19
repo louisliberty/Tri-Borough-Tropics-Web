@@ -26,7 +26,7 @@ Guides and pages saved as drafts are hidden from visitors. Their homepage cards 
 
 ## Feedback copy on GitHub Pages
 
-`index.html` is a plain, public snapshot of the design for feedback: https://louisliberty.github.io/Tri-Borough-Tropics-Web/. It is not WordPress and does not update itself. Photos awaiting a license and unpublished guides are left out.
+`index.html` is a plain, public snapshot of the design for feedback: https://louisliberty.github.io/Tri-Borough-Tropics-Web/. It is not WordPress and does not update itself. Unpublished guides are left out, and all photos are temporary.
 
 ## House rules
 
