@@ -24,6 +24,10 @@ The theme is the `tri-borough-tropics` folder. Built from the approved design ca
 
 Guides and pages saved as drafts are hidden from visitors. Their homepage cards say "Coming soon" until you publish.
 
+## Feedback copy on GitHub Pages
+
+`index.html` is a plain, public snapshot of the design for feedback: https://louisliberty.github.io/Tri-Borough-Tropics-Web/. It is not WordPress and does not update itself. Photos awaiting a license and unpublished guides are left out.
+
 ## House rules
 
 - **21+ gate on every page.** The page stays hidden until the visitor says yes, including when scripts fail. It works with page caching. If a speed plugin offers to "delay JavaScript", exclude `site.js`.

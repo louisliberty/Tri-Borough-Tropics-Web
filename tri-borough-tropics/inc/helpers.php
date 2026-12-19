@@ -49,7 +49,9 @@ function tbt_image( $slot, $class = '', $sizes = '100vw', $eager = false ) {
 	}
 	// No picture yet, or a picture left out of this copy of the theme: show a labelled slot.
 	if ( ! $file || ! file_exists( get_template_directory() . "/assets/img/photos/$file.jpg" ) ) {
-		printf( '<div class="slot %s"><span>%s</span></div>', esc_attr( $class ), esc_html( 'portrait' === $slot ? 'Grower' : $label ) );
+		// Portrait and logo slots name what goes in them; a missing photo gets the swirl pattern.
+		$empty = 'empty' === $schema[ $slot ][5];
+		printf( '<div class="slot %s"><span>%s</span></div>', esc_attr( $class . ( $empty ? '' : ' slot-photo' ) ), esc_html( $empty ? ( 'portrait' === $slot ? 'Grower' : $label ) : 'Photo to come' ) );
 		return;
 	}
 	$size  = (array) getimagesize( get_template_directory() . "/assets/img/photos/$file.jpg" );
