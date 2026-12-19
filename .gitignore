@@ -1,0 +1,10 @@
+.DS_Store
+*.zip
+
+# Photos that still need a license, permission or a decision (see IMAGES.md).
+# They are kept out of this public repository on purpose. The theme shows a
+# labelled empty slot wherever one is missing.
+tri-borough-tropics/assets/img/photos/*
+!tri-borough-tropics/assets/img/photos/hero*.jpg
+!tri-borough-tropics/assets/img/photos/chemfire*.jpg
+!tri-borough-tropics/assets/img/photos/purple*.jpg
